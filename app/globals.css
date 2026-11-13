@@ -1,5 +1,49 @@
-.nomes {
-  list-style: none;
-  padding: 0;
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
+    sans-serif;
+  color: #1f2328;
+  background: #ffffff;
+}
+
+.em-construcao {
+  min-height: 100vh;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
+  gap: 16px;
+}
+
+.em-construcao h1 {
+  margin: 0;
+  font-size: 2.5rem;
+}
+
+.em-construcao .frase {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.em-construcao .total {
+  margin: 0;
+  color: #59636e;
+}
+
+.em-construcao .total strong {
+  color: #1f2328;
+}
+
+.em-construcao a {
+  color: #0969da;
+  font-weight: 600;
 }
