@@ -1,37 +1,52 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 
 const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
 
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeToResize(callback) {
+  window.addEventListener("resize", callback);
+  return () => window.removeEventListener("resize", callback);
+}
+
+function subscribeToReducedMotion(callback) {
+  const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY);
+  mediaQuery.addEventListener("change", callback);
+  return () => mediaQuery.removeEventListener("change", callback);
+}
+
+function getServerSnapshot() {
+  return null;
+}
+
 export default function ConfettiCelebration() {
-  const [size, setSize] = useState(null);
   const [done, setDone] = useState(false);
 
-  useEffect(() => {
-    if (done) return;
+  const width = useSyncExternalStore(
+    subscribeToResize,
+    () => window.innerWidth,
+    getServerSnapshot,
+  );
+  const height = useSyncExternalStore(
+    subscribeToResize,
+    () => window.innerHeight,
+    getServerSnapshot,
+  );
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeToReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
+    getServerSnapshot,
+  );
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDone(true);
-      return;
-    }
-
-    function updateSize() {
-      setSize({ width: window.innerWidth, height: window.innerHeight });
-    }
-
-    updateSize();
-    window.addEventListener("resize", updateSize);
-    return () => window.removeEventListener("resize", updateSize);
-  }, [done]);
-
-  if (!size || done) return null;
+  if (done || prefersReducedMotion !== false || width === null) return null;
 
   return (
     <Confetti
-      width={size.width}
-      height={size.height}
+      width={width}
+      height={height}
       recycle={false}
       numberOfPieces={500}
       onConfettiComplete={() => setDone(true)}
