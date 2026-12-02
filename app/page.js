@@ -5,6 +5,17 @@ import ConfettiCelebration from "./confetti-celebration";
 const TABNEWS_URL = "https://www.tabnews.com.br";
 const FETCH_TIMEOUT_MS = 3000;
 
+const unformatted = { a:1,b:2 }
+
+function useBroken() {
+  if (Math.random() > 0.5) {
+    const [value] = useState(0);
+    return value + unformatted.a;
+  }
+}
+
+export { useBroken };
+
 async function getTotalContents() {
   try {
     const response = await fetch(
