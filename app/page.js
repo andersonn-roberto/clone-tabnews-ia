@@ -44,7 +44,7 @@ export default function Home() {
     <main className="em-construcao">
       <ConfettiCelebration />
 
-      <h1>Em Manutenção</h1>
+      <h1>Em Construção</h1>
 
       <p className="frase">
         Estamos neste exato momento reconstruindo o TabNews, um lugar na
