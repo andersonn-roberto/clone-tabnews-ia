@@ -1,0 +1,18 @@
+services:
+  database:
+    container_name: "postgres-dev"
+    image: "postgres:19.0-alpine3.25"
+    env_file:
+      - ../.env.development
+    ports:
+      - "5432:5432"
+    healthcheck:
+      # Via TCP: o servidor temporário do initdb só escuta no socket.
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -h localhost -U $$POSTGRES_USER -d $$POSTGRES_DB",
+        ]
+      interval: 1s
+      timeout: 3s
+      retries: 30
