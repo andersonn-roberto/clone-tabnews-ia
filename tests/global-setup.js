@@ -6,6 +6,20 @@ const require = createRequire(import.meta.url);
 const NEXT_BIN = require.resolve("next/dist/bin/next");
 const READY_TIMEOUT_MS = 30_000;
 
+function startDatabase() {
+  const result = spawnSync(
+    "docker",
+    ["compose", "-f", "infra/compose.yaml", "up", "-d", "--wait"],
+    { stdio: "inherit" },
+  );
+
+  if (result.status !== 0) {
+    throw new Error(
+      `docker compose up falhou (código ${result.status}). O Docker está rodando?`,
+    );
+  }
+}
+
 function getFreePort() {
   return new Promise((resolve, reject) => {
     const server = createServer();
@@ -60,6 +74,9 @@ function stopServer(server) {
 }
 
 export default async function setup(project) {
+  // O servidor herda estas variáveis; `next start` não lê .env.development.
+  process.loadEnvFile(".env.development");
+  startDatabase();
   build();
 
   const port = await getFreePort();
