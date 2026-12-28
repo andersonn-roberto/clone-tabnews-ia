@@ -30,7 +30,6 @@ const eslintConfig = defineConfig([
             "spyOn",
             "stubEnv",
             "stubGlobal",
-            "useFakeTimers",
             "setSystemTime",
           ].map((method) => [
             method,
