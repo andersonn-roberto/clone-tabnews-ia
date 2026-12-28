@@ -25,3 +25,5 @@
 ## Regras
 
 - Toda rota precisa de um teste e2e em `tests/`, que acessa o servidor e o banco de verdade (sem mocks). O `tests/global-setup.js` já sobe o banco e o servidor.
+- Siga o GitHub Flow: nunca faça commit direto na `main`. Atualize a `main` (`git switch main && git pull`), crie uma branch a partir dela, abra um PR e faça o merge por ele.
+- Depois do merge, apague a branch remota e a local.
